@@ -1,6 +1,12 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%lld" : {
+
+    },
+    "%lld°" : {
+
+    },
     "accuracy" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -26,16 +32,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "精度: ±%d 米"
-          }
-        }
-      },
-      "variations" : {
-        "plural" : {
-          "one" : {
-            "stringUnit" : {
-              "state" : "new",
-              "value" : "Accuracy: ±%d m"
-            }
           }
         }
       }
@@ -271,6 +267,9 @@
           }
         }
       }
+    },
+    "N" : {
+
     },
     "network_error" : {
       "extractionState" : "manual",
