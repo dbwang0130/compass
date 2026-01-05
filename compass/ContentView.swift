@@ -45,7 +45,7 @@ struct ContentView: View {
                 VStack(spacing: 12) {
                     // 经纬度
                     InfoRow(
-                        title: "位置",
+                        title: String(localized: "location"),
                         value: formatCoordinate(
                             latitude: locationManager.latitude,
                             longitude: locationManager.longitude
@@ -57,13 +57,13 @@ struct ContentView: View {
                     
                     // 海拔高度
                     InfoRow(
-                        title: "海拔",
+                        title: String(localized: "altitude"),
                         value: formatAltitude(locationManager.altitude),
                         icon: "mountain.2.fill"
                     )
                     
                     if locationManager.verticalAccuracy >= 0 {
-                        Text("精度: ±\(Int(locationManager.verticalAccuracy)) 米")
+                        Text(String(format: String(localized: "accuracy"), Int(locationManager.verticalAccuracy)))
                             .font(.caption)
                             .foregroundColor(.secondary)
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -75,8 +75,8 @@ struct ContentView: View {
                     // 精度信息
                     if locationManager.horizontalAccuracy >= 0 {
                         InfoRow(
-                            title: "水平精度",
-                            value: "±\(Int(locationManager.horizontalAccuracy)) 米",
+                            title: String(localized: "horizontal_accuracy"),
+                            value: String(format: "±%d \(String(localized: "meters"))", Int(locationManager.horizontalAccuracy)),
                             icon: "scope"
                         )
                     }
@@ -109,16 +109,16 @@ struct ContentView: View {
                             .font(.system(size: 32))
                             .foregroundColor(.secondary)
                         
-                        Text("需要位置权限")
+                        Text(String(localized: "location_permission_required"))
                             .font(.subheadline)
                             .fontWeight(.medium)
                         
-                        Text("请在设置中允许位置访问")
+                        Text(String(localized: "please_allow_location_access"))
                             .font(.caption2)
                             .foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
                         
-                        Button("请求权限") {
+                        Button(String(localized: "request_permission")) {
                             locationManager.requestAuthorization()
                         }
                         .buttonStyle(.borderedProminent)
@@ -169,11 +169,12 @@ struct ContentView: View {
     // 格式化海拔
     private func formatAltitude(_ altitude: Double) -> String {
         if altitude == 0.0 && locationManager.verticalAccuracy < 0 {
-            return "未获取"
+            return String(localized: "not_available")
         }
         // 处理负海拔（如死海等地区）
         let sign = altitude < 0 ? "-" : ""
-        return String(format: "%@%.1f 米", sign, abs(altitude))
+        let meters = String(localized: "meters")
+        return String(format: "%@%.1f %@", sign, abs(altitude), meters)
     }
 }
 

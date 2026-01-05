@@ -83,7 +83,7 @@ class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
         case .authorizedWhenInUse, .authorizedAlways:
             startUpdating()
         case .denied, .restricted:
-            locationError = "位置权限被拒绝，请在设置中允许位置访问"
+            locationError = String(localized: "location_permission_denied")
         case .notDetermined:
             requestAuthorization()
         @unknown default:
@@ -101,16 +101,16 @@ class LocationManager: NSObject, ObservableObject, CLLocationManagerDelegate {
         if let clError = error as? CLError {
             switch clError.code {
             case .denied:
-                locationError = "位置服务被拒绝"
+                locationError = String(localized: "location_service_denied")
             case .locationUnknown:
-                locationError = "无法获取位置信息"
+                locationError = String(localized: "unable_to_get_location")
             case .network:
-                locationError = "网络错误，请检查网络连接"
+                locationError = String(localized: "network_error")
             default:
-                locationError = "位置服务错误: \(clError.localizedDescription)"
+                locationError = String(format: String(localized: "location_service_error"), clError.localizedDescription)
             }
         } else {
-            locationError = "未知错误: \(error.localizedDescription)"
+            locationError = String(format: String(localized: "unknown_error"), error.localizedDescription)
         }
     }
     

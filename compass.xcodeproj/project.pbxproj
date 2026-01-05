@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		88E89C2A2F0B8D78004AE95A /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 88E89C292F0B8D78004AE95A /* AppIcon.icon */; };
+		88E89C3E2F0B8DEA004AE95A /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 88E89C3D2F0B8DEA004AE95A /* Localizable.xcstrings */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		88E89BD72F0B6797004AE95A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +32,8 @@
 		88E89BC92F0B6795004AE95A /* compass.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = compass.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		88E89BD62F0B6797004AE95A /* compassTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = compassTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		88E89BE02F0B6797004AE95A /* compassUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = compassUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		88E89C292F0B8D78004AE95A /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		88E89C3D2F0B8DEA004AE95A /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -75,10 +82,12 @@
 		88E89BC02F0B6795004AE95A = {
 			isa = PBXGroup;
 			children = (
+				88E89C3D2F0B8DEA004AE95A /* Localizable.xcstrings */,
 				88E89BCB2F0B6795004AE95A /* compass */,
 				88E89BD92F0B6797004AE95A /* compassTests */,
 				88E89BE32F0B6797004AE95A /* compassUITests */,
 				88E89BCA2F0B6795004AE95A /* Products */,
+				88E89C292F0B8D78004AE95A /* AppIcon.icon */,
 			);
 			sourceTree = "<group>";
 		};
@@ -192,6 +201,9 @@
 			knownRegions = (
 				en,
 				Base,
+				"zh-Hans",
+				de,
+				ru,
 			);
 			mainGroup = 88E89BC02F0B6795004AE95A;
 			minimizedProjectReferenceProxies = 1;
@@ -212,6 +224,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				88E89C2A2F0B8D78004AE95A /* AppIcon.icon in Resources */,
+				88E89C3E2F0B8DEA004AE95A /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -329,6 +343,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -386,6 +401,7 @@
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -400,13 +416,14 @@
 				DEVELOPMENT_TEAM = 586LZ975EV;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "此应用需要访问您的位置以显示指南针方向、经纬度和海拔高度信息。";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "此应用需要访问您的位置以显示指南针方向、经纬度和海拔高度信息。";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "此应用需要访问您的位置以显示指南针方向、经纬度和海拔高度信息。";
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "此应用需要访问您的位置以显示指南针方向、经纬度和海拔高度信息。";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -434,13 +451,14 @@
 				DEVELOPMENT_TEAM = 586LZ975EV;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "此应用需要访问您的位置以显示指南针方向、经纬度和海拔高度信息。";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "此应用需要访问您的位置以显示指南针方向、经纬度和海拔高度信息。";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "此应用需要访问您的位置以显示指南针方向、经纬度和海拔高度信息。";
-				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "此应用需要访问您的位置以显示指南针方向、经纬度和海拔高度信息。";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
