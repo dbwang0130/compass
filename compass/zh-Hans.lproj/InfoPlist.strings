@@ -1,0 +1,9 @@
+/* 
+  InfoPlist.strings
+  compass
+  
+  简体中文本地化 Info.plist
+*/
+
+"CFBundleDisplayName" = "指南针";
+

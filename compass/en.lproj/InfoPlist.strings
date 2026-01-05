@@ -1,0 +1,9 @@
+/* 
+  InfoPlist.strings
+  compass
+  
+  English Localization for Info.plist
+*/
+
+"CFBundleDisplayName" = "Compass";
+
